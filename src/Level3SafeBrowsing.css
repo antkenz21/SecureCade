@@ -1,0 +1,205 @@
+/* Level3SafeBrowsing.css
+   PixelOperator font (place two font files in /public):
+   /PixelOperator.ttf
+   /PixelOperator-Bold.ttf
+*/
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.level3-root {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 18px;
+  background: linear-gradient(180deg,#07122a,#031025);
+  color: #e6eef8;
+  font-family: "PixelOperator", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.level3-header { display:flex; justify-content:space-between; align-items:center; }
+.header-left { display:flex; gap:12px; align-items:center; }
+.level3-title { font-weight:700; letter-spacing:.06em; font-size:18px; }
+
+.level3-body { display:flex; gap:16px; align-items:flex-start; }
+
+/* Left column */
+.l3-left { width: 260px; min-width:200px; background: rgba(10,16,26,0.92); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); }
+.l3-left h4 { margin-bottom:6px; font-size:16px; }
+.muted { color:#9fb0c8; font-size:13px; line-height:1.3; }
+.actions-row { margin-top:10px; display:flex; gap:8px; }
+.site-list { margin-top:12px; display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto; padding-right:6px; }
+.site-list-item { display:flex; gap:8px; align-items:center; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent); }
+.site-list-item.active { outline:2px solid rgba(99,102,241,0.12); transform:translateX(2px); }
+.site-list-item.correct { box-shadow: inset 0 0 0 2px rgba(34,197,94,0.06); }
+.site-list-item.incorrect { box-shadow: inset 0 0 0 2px rgba(239,68,68,0.06); }
+.site-index { width:28px; height:28px; border-radius:6px; background:rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; font-weight:700; }
+.site-name { font-weight:700; font-size:13px; }
+.site-url { font-size:12px; color:#9fb0c8; }
+
+/* Center column: arcade frame + white website area */
+.l3-center { flex:1; display:flex; flex-direction:column; gap:12px; align-items:center; }
+
+.arcade-frame { width: 100%; max-width:900px; border-radius:12px; overflow:hidden; border: 2px solid #9cc3ff22; box-shadow: 0 20px 40px rgba(0,0,0,0.6); background: linear-gradient(180deg,#0b1830,#062034); }
+.frame-top, .frame-bottom { padding:8px 12px; background: linear-gradient(90deg,#1b2b4a,#112033); color:#dfeefe; font-weight:700; text-align:center; }
+.frame-screen { padding:16px; display:flex; justify-content:center; }
+.website-white { width:100%; max-width:860px; background:white; border-radius:8px; padding:18px; box-sizing:border-box; min-height:320px; color:#0b1b2a; position:relative; }
+
+/* Hub placeholder */
+.hub-placeholder { color:#1f2937; text-align:center; padding:28px 12px; }
+
+/* Site preview */
+.site-preview { border-radius:6px; background:#f7fafc; padding:10px; box-shadow: 0 6px 18px rgba(2,6,23,0.06); }
+.browser-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6px 10px; background:linear-gradient(90deg,#eef2ff,#f8fafc); border-radius:6px; border:1px solid #e6eef8; margin-bottom:10px; }
+.toolbar-left { display:flex; align-items:center; gap:8px; }
+.padlock { width:14px; height:14px; border-radius:3px; border:1px solid #9fb0c8; }
+.padlock.secure { background: linear-gradient(90deg,#22c55e,#16a34a); box-shadow:0 0 6px #94f7b0; }
+.padlock.insecure { background: linear-gradient(90deg,#ef4444,#f97316); box-shadow:0 0 6px #ffb8a8; transform:translateY(0); animation: insecurePulse 1s infinite; }
+@keyframes insecurePulse { 0% { transform:scale(1); } 50% { transform:scale(1.04); } 100% { transform:scale(1); } }
+
+.url-line { font-size:13px; color:#111827; padding-left:6px; }
+.url-host { font-weight:700; }
+
+/* site title + details */
+.site-title { margin:6px 0; font-size:18px; }
+.site-sub { color:#374151; font-size:13px; margin-bottom:8px; }
+
+/* big download */
+.big-download { padding:10px 16px; background:linear-gradient(90deg,#ffd6a5,#ffb46b); border-radius:8px; border:1px solid #eab08d; cursor:pointer; font-weight:700; }
+.download-warning { margin-top:8px; color:#b91c1c; font-weight:700; }
+
+/* login popup */
+.login-callout { margin-top:12px; display:flex; gap:12px; align-items:center; }
+.fake-signin { padding:8px 12px; border-radius:8px; background:#e9f5ff; border:1px solid #bcd7ff; cursor:pointer; font-weight:700; }
+.login-popup { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:320px; background:white; padding:12px; border-radius:8px; box-shadow:0 10px 30px rgba(2,6,23,0.3); z-index:30; }
+.login-popup input { width:100%; margin-top:8px; padding:8px; border-radius:6px; border:1px solid #e5e7eb; }
+
+/* quiz card (inside white area) */
+.quiz-card { display:flex; flex-direction:column; gap:12px; }
+.quiz-head { font-weight:700; font-size:16px; margin-bottom:6px; }
+.q-text { font-weight:700; margin-bottom:8px; color:#0b1b2a; }
+.q-choices { display:flex; flex-direction:column; gap:8px; }
+.q-choice { text-align:left; padding:10px; border-radius:8px; border:1px solid #e6eef8; background:transparent; cursor:pointer; }
+.q-choice.selected { outline:2px solid rgba(34,197,94,0.15); transform:translateX(2px); }
+
+/* quiz nav layout - make Prev/Next stretch a bit while submit smaller */
+.quiz-nav { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; }
+.nav-left { display:flex; gap:8px; flex:1; }
+.nav-right { display:flex; gap:8px; align-items:center; }
+
+/* results panel */
+.result-panel { text-align:center; padding:18px; }
+
+/* frame bottom etc */
+.frame-bottom { font-size:13px; }
+
+/* below frame decisions row */
+.decision-row { margin-top:12px; display:flex; gap:10px; align-items:center; justify-content:center; }
+.btn.safe img.pixel-btn, .btn.danger img.pixel-btn { width:46px; height:auto; image-rendering:pixelated; margin-right:8px; vertical-align:middle; }
+.btn.safe { background:linear-gradient(90deg,#16a34a,#22c55e); color:white; padding:10px 12px; border-radius:10px; border:0; font-weight:700; }
+.btn.danger { background:linear-gradient(90deg,#ef4444,#f97316); color:white; padding:10px 12px; border-radius:10px; border:0; font-weight:700; }
+.mini-hint { margin-left:16px; color:#9fb0c8; font-size:13px; }
+
+/* right column */
+.l3-right { width:220px; min-width:160px; background: rgba(10,16,26,0.92); padding:12px; border-radius:10px; }
+.tips ul { margin-top:6px; margin-left:16px; color:#cfe7ff; }
+
+/* footer */
+.level3-footer { color:#9ca3af; margin-top:12px; }
+
+/* small screens: stack layout and allow the center to be scrollable */
+@media (max-width: 900px) {
+  .level3-body { flex-direction:column; }
+  .l3-left, .l3-right { width:100%; max-width:none; }
+  .arcade-frame { width:100%; }
+  .website-white { min-height: 420px; }
+  .decision-row { flex-direction:column; gap:8px; }
+  .btn.safe, .btn.danger { width: 100%; justify-content:center; }
+  .quiz-nav { flex-direction:column; align-items:stretch; }
+  .nav-left { order: 1; }
+  .nav-right { order: 2; display:flex; justify-content:flex-end; }
+  /* make Prev/Next wide and Submit narrower on small screens */
+  .nav-left .btn { flex: 1 1 50%; }
+  .nav-right .btn.primary { flex: 0 0 auto; padding:8px 10px; }
+}
+
+/* Make Level 3 question choices more visible */
+.q-choice {
+  color: #ff9f1c;                 /* bright retro orange */
+  font-weight: 700;               /* stronger readability */
+  text-shadow: 0 0 4px #ff9f1c55; /* subtle glow */
+}
+.q-choice:hover {
+  background: rgba(255, 159, 28, 0.15);
+  border-color: #ff9f1c;
+  transform: translateX(3px);
+  transition: 0.15s ease;
+}
+.q-choice.selected {
+  outline: 2px solid #ff9f1c88;
+  box-shadow: 0 0 8px #ff9f1c55;
+}
+
+/* Level 3 ONLY — style Prev/Next buttons */
+.quiz-nav .nav-left .btn {
+  color: #1c46ff !important;       /* bright arcade orange */
+  font-weight: 700;
+  text-shadow: 0 0 4px #1c46ff55;
+}
+
+.quiz-nav .nav-left .btn:hover {
+  color: white !important;
+  background: #1c46ff33;
+  border-color: #1c46ff;
+  text-shadow: 0 0 6px #1c46ffaa;
+}
+
+.quiz-nav .nav-right .btn.primary {
+  color: #ffffff !important;
+}
+
+.safe{
+    color: #6bff8d;
+    text-shadow: 0 0 6px #8affb0;
+}
+
+.unsafe{
+    color: #ff6b6b;
+    text-shadow: 0 0 6px #ff8a8a;
+}
+
+/* FORCE WEBSITE AREA TO NEVER OVERFLOW */
+.website-white {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* keep all website preview content inside the white frame */
+.site-preview,
+.site-preview * {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+/* no overflowing buttons */
+.website-white button,
+.site-preview button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}

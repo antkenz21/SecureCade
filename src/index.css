@@ -1,0 +1,1133 @@
+
+/* PixelOperator Regular */
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* PixelOperator Bold */
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+* {
+  font-family: "PixelOperator", sans-serif !important;
+}
+b, strong, h1, h2, h3, h4, h5, h6 {
+  font-weight: bold !important;
+}
+
+/* ROOT + GLOBAL */
+.app-root {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e5e7eb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* prevents scrolling */
+  overflow-y: auto;
+  background: black;
+}
+
+
+/* Make the home screen fill the viewport without white gaps */
+.home-bg {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Background GIF layer */
+.home-bg-image {
+  position: fixed;
+  inset: 0;
+  background: url("/arcade-room.gif") center/cover no-repeat;
+  z-index: 0;
+}
+
+/* Dark neon overlay on top of gif */
+.home-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(59,130,246,0.3), transparent),
+              radial-gradient(circle at bottom, rgba(16,185,129,0.25), transparent),
+              rgba(15,23,42,0.85);
+  z-index: 1;
+}
+
+/* Main layout: NPC + arcade + spacer */
+.home-layout {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+/* Left NPC column */
+.home-npc-column {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* Right spacer just balances layout (you can decorate later) */
+.home-right-spacer {
+  flex: 1;
+}
+
+/* ---------- ARCADE MACHINE ---------- */
+/* --- BASE: desktop / general --- */
+
+/* Make sure arcade-wrapper is positioned so marquee can be absolute inside it */
+.arcade-wrapper {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* small left nudge on bigger screens */
+  transform: translateX(-4%);
+}
+
+.arcade-img {
+  height: 100%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Top LED-style marquee on arcade */
+.marquee-shell {
+  position: absolute;
+  top: 3.5rem;              /* adjust to sit at top of your arcade image */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;                /* adjust to match the lit area on the art */
+  height: 66px;
+  overflow: hidden;
+  border-radius: 999px;
+
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+
+/* Inner moving row of text */
+.marquee-inner {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-slide 10s linear infinite;
+}
+
+.marquee-inner span {
+  font-size: 30px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #f8f682;
+  padding-right: 2rem;
+}
+
+/* Scrolling animation */
+@keyframes marquee-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Make sure arcade-wrapper is positioned so marquee can be absolute inside it */
+.arcade-wrapper {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* shift everything slightly left */
+  transform: translateX(-4%);
+}
+
+/* Arcade image scales with container */
+.arcade-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Scanline / CRT effect */
+.arcade-screen-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 100% 4px;
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+}
+
+/* ENTER button on center of arcade */
+.enter-btn {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -45%);
+  padding: 16px 32px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family:monospace;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #8422c5, #ffffff);
+  color: #022c22;
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+  text-shadow: 0 0 6px rgba(15, 23, 42, 0.7);
+}
+
+.enter-btn:hover {
+  transform: translate(-50%, -47%) scale(1.03);
+}
+
+/* Retro INSERT COIN text */
+.insert-coin {
+  position: absolute;
+  bottom: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Courier New", monospace;
+  font-size: 0.98rem;
+  letter-spacing: 0.25em;
+  color: #fbbf24;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.8);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+/* ---------- NPC COMPONENT ---------- */
+.npc-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 240px;
+}
+
+.npc-image {
+  width: 180px;
+  max-width: 48vw;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+}
+
+.npc-bubble {
+  background: linear-gradient(180deg, rgba(15,23,42,0.95), rgba(15,23,42,0.9));
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.rainbow-text {
+  background: linear-gradient(
+    90deg,
+    #f97316,
+    #ec4899,
+    #8b5cf6,
+    #22c55e,
+    #eab308
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+
+  /* make the gradient larger than the text so it can move */
+  background-size: 300% 100%;
+  animation: rainbow-move 3s linear infinite;
+}
+@keyframes rainbow-move {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.blue-gradient {
+  background: linear-gradient(90deg, rgb(216, 238, 253), #0057ff, #3bb4ff);
+  background-size: 300%;
+  background-clip: text;              /* ← unprefixed required */
+  -webkit-background-clip: text;      /* ← WebKit version */
+  color: transparent;                 /* fallback */
+  -webkit-text-fill-color: transparent;
+  animation: blueMove 4s linear infinite;
+  font-weight: bold;
+}
+
+@keyframes blueMove {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+
+
+/* ---------- LEVEL SELECT SCREEN ---------- */
+.level-select-screen {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  padding: 18px;
+  align-items: center;
+  gap: 18px;
+}
+
+.level-select-panel {
+  margin: 0 auto;
+  width: min(640px, 100%);
+  background: radial-gradient(circle at top, rgba(56,189,248,0.18), transparent),
+    radial-gradient(circle at bottom, rgba(45,212,191,0.18), transparent),
+    rgba(15,23,42,0.92);
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  border: 1px solid rgba(148,163,184,0.4);
+  box-shadow: 0 18px 40px rgba(15,23,42,0.9);
+}
+
+.level-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e5e7eb;
+}
+
+.level-subtitle {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.level-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-button {
+  border-radius: 12px;
+  padding: 10px;
+  border: 1px solid rgba(148,163,184,0.4);
+  background: radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent),
+    rgba(15,23,42,0.9);
+  color: #e5e7eb;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.level-button.unlocked:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15,23,42,0.9);
+}
+
+.level-button.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.level-main-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.level-desc {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.level-lock-tag {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.3);
+}
+
+.back-button {
+  margin-top: 12px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(148,163,184,0.7);
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.level-npc-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* --- MOBILE: portrait & small screens --- */
+@media (max-width: 768px) {
+  .home-layout {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .home-npc-column,
+  .home-right-spacer {
+    flex: 0 0 auto;
+  }
+
+  .arcade-wrapper {
+    max-width: 320px;
+    width: 120%;
+    height: auto;
+    transform: translateX(0%); /* more left on phones */
+  }
+
+  .marquee-shell {
+    top: 0.2rem;   /* adjust to match your machine art */
+    width: 56%;
+    height: 130px; /* tweak as needed */
+  }
+
+  .marquee-inner span {
+    font-size: 30px;
+    letter-spacing: 0.14em;
+  }
+
+  .npc-bubble {
+    max-width: 260px;
+  }
+
+  .level-select-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .level-select-panel {
+    width: 100%;
+  }
+
+  .level-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- SMALL LANDSCAPE (phones sideways) --- */
+@media (max-width: 900px) and (max-height: 500px) {
+  .home-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .home-npc-column {
+    flex: 0 0 35%;
+  }
+
+  .arcade-wrapper {
+    flex: 0 0 55%;
+    max-width: 380px;
+    height: auto;
+    transform: translateX(-4%); /* a bit less offset here */
+  }
+
+  .arcade-img {
+    max-height: 100vh;
+  }
+
+  .home-right-spacer {
+    display: none;
+  }
+
+  .marquee-shell {
+    top: 2.5rem;
+    width: 35%;
+    height: 23px;
+  }
+  .insert-coin {
+    font-size: 0.7rem;
+    top: 6.1rem;
+}
+.enter-btn {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -45%);
+  padding: 06px 32px;
+}
+}
+
+
+/* ---------- Level1RocketQuiz sprite + UI styles (large pixel look) ---------- */
+
+.level1-rocket-root { color: #e6eef8; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+
+/* Header */
+.level1-header .stat { font-size: 13px; background: rgba(255,255,255,0.02); padding: 6px 8px; border-radius: 8px; }
+
+/* Playfield */
+.level1-rocket-area { position: relative; border-radius: 12px; overflow: hidden; }
+
+/* Tiled background (already inline-styled) */
+.space-tile { opacity: 0.12; }
+
+/* Generic sprite wrapper: uses CSS variables set inline to drive animation */
+.enemy-sprite, .player-sprite {
+  will-change: transform;
+  display: block;
+}
+
+/* Enemy inner frame: this uses CSS variables:
+   --sprite-src: url("..."), --sprite-frames: N, --sprite-size: Px
+   We rely on a child .enemy-frame with background set via the variable.
+*/
+.enemy-sprite .enemy-frame {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  /* use CSS variables defined inline (JS sets them) */
+  background-image: var(--sprite-src, none);
+  background-size: calc(var(--sprite-frames) * 1px * 1) calc(var(--sprite-size));
+  /* above background-size will be overridden inline if necessary; fallback safe */
+  animation: enemy-anim calc(var(--sprite-frames) * 0.12s) steps(var(--sprite-frames)) infinite;
+}
+
+/* alternative select: for safety, set background-size and position in JS inline too */
+
+/* Player sprite: uses player-left / player-right / player-idle classes to select static frame index */
+.player-sprite {
+  width: var(--player-size);
+  height: var(--player-size);
+  image-rendering: pixelated;
+  background-image: var(--player-src);
+  background-size: calc(var(--player-frames) * 1px * 1) var(--player-size);
+  background-position: 0 0;
+  background-repeat: no-repeat;
+}
+/* for A1 step behavior we show a left/center/right by shifting background-position */
+.player-left { background-position: calc(0px - (var(--player-size) * 0)) 0; /* left frame is frame 0 */ }
+.player-idle { background-position: calc(0px - (var(--player-size) * 1)) 0; /* center frame index 1 */ }
+.player-right { background-position: calc(0px - (var(--player-size) * 2)) 0; /* right frame index 2 */ }
+
+/* The enemy animation keyframe merely advances the background-position horizontally */
+@keyframes enemy-anim {
+  from { background-position: 0 0; }
+  to { background-position: calc(-1 * var(--sprite-size) * var(--sprite-frames)) 0; }
+}
+
+/* shot sprite (uses first frame) */
+.q-option, .control-btn { cursor: pointer; }
+
+/* small UI */
+.control-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: #dbeafe;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* question popup */
+.overlay-center-small { backdrop-filter: blur(1px); background: linear-gradient(180deg, rgba(2,6,23,0.3), rgba(2,6,23,0.55)); }
+.question-card { width: min(540px, 94%); padding: 14px; border-radius: 12px; background: rgba(63, 73, 92, 0.98); box-shadow: 0 18px 40px rgba(0,0,0,0.6); color: #e6eef8; }
+.q-text { font-weight: 700; margin-top: 8px; }
+.q-options { display:flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.q-option { color:#ffffff ; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.03); padding: 10px; border-radius: 10px; text-align: left; }
+
+/* mission failed overlay */
+.overlay-center { position: fixed; inset: 0; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.85)); z-index: 100; }
+.card { background: rgba(10,16,26,0.98); padding: 18px; border-radius: 12px; width: 100%; max-width: 420px; text-align: center; color: white; }
+
+/* responsive */
+@media (max-width: 768px) {
+  .control-btn { width: 50px; height: 50px; }
+  .question-card { padding: 10px; }
+}
+
+/* HARD PULSE for rare enemies */
+.rare-enemy {
+  filter: drop-shadow(0 0 10px #b446ff) drop-shadow(0 0 18px #b446ff);
+  animation: rarePulse 0.35s infinite alternate;
+}
+
+@keyframes rarePulse {
+  0% {
+    filter: drop-shadow(0 0 6px #b446ff) drop-shadow(0 0 12px #b446ff);
+    transform: scale(1);
+  }
+  100% {
+    filter: drop-shadow(0 0 18px #d77cff) drop-shadow(0 0 26px #d77cff);
+    transform: scale(1.22);
+  }
+}
+
+/* Level 2 hybrid (inbox mini-game + quiz) */
+.level2-root { min-height:100vh; display:flex; flex-direction:column; background: linear-gradient(180deg,#07122a,#031025); color:#e6eef8; padding:18px; gap:12px; box-sizing:border-box; }
+.level2-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.level2-title { font-weight:800; letter-spacing:0.06em; font-size:16px; }
+.level2-body { display:flex; gap:18px; flex:1; align-items:stretch; }
+.inbox-column { width:360px; min-width:260px; background: rgba(10,16,26,0.9); border-radius:12px; padding:12px; box-shadow: 0 12px 34px rgba(0,0,0,0.6); display:flex; flex-direction:column; gap:10px; }
+.inbox-list { overflow:auto; padding-right:6px; display:flex; flex-direction:column; gap:8px; }
+.inbox-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px; border-radius:8px; background: linear-gradient(90deg, rgba(255,255,255,0.01), transparent); border:1px solid rgba(255,255,255,0.03); cursor:pointer; color:#e6eef8; }
+.inbox-row.selected { outline: 2px solid rgba(99,102,241,0.12); transform: translateX(2px); }
+.inbox-row.answered { opacity:0.95; }
+.inbox-sender { font-weight:700; font-size:13px; width:45%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.inbox-subject { flex:1; font-size:13px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.inbox-tag { width:36px; text-align:center; font-weight:800; }
+
+/* viewer / email card */
+.viewer-column { flex:1; display:flex; flex-direction:column; gap:12px; min-width:380px; }
+.email-card { background: rgba(6,10,16,0.95); border-radius:12px; padding:14px; box-shadow:0 12px 34px rgba(0,0,0,0.6); display:flex; flex-direction:column; gap:12px; color:#e6eef8; }
+.email-card-top { display:flex; justify-content:space-between; align-items:center; }
+.email-logo { width:40px; height:40px; object-fit:contain; image-rendering:pixelated; border-radius:8px; border:1px solid rgba(255,255,255,0.03); }
+.email-body { padding-top:6px; color:#dbeafe; font-size:15px; }
+.link-preview { margin-top:10px; background: rgba(255,255,255,0.01); padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.02); }
+
+/* controls & buttons */
+.btn { padding:8px 12px; border-radius:10px; border:none; cursor:pointer; }
+.btn.ghost { background: transparent; border:1px solid rgba(255,255,255,0.06); color:#dbeafe; }
+.btn.primary { background: linear-gradient(90deg,#16a34a,#22c55e); color:white; box-shadow: 0 6px 18px rgba(2,6,23,0.5); }
+.btn.danger { background: linear-gradient(90deg,#ef4444,#f97316); color:white; }
+.btn.tiny { padding:6px 8px; font-size:12px; }
+
+/* quiz option */
+.q-option { text-align:left; padding:10px; border-radius:10px; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); cursor:pointer; }
+.q-option.selected { outline: 2px solid rgba(59,130,246,0.18); transform: translateX(2px); }
+
+/* result card */
+.result-card { margin-top:12px; padding:12px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:8px; }
+
+/* footer */
+.level2-footer { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; color:#9ca3af; }
+
+/* responsive */
+@media (max-width: 920px) {
+  .level2-body { flex-direction: column; }
+  .inbox-column { width:100%; order:2; }
+  .viewer-column { order:1; min-width: auto; }
+}
+/* Fix: Let Level 2 scroll on mobile */
+.level2-root {
+  overflow-y: auto !important;
+  height: 100%;
+}
+/* Fix: No horizontal overflow for Level 2 */
+.level2-root,
+.level2-body,
+.inbox-column,
+.viewer-column,
+.email-card {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+@media (max-width: 480px) {
+
+  .viewer-column {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  .inbox-column {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .email-card {
+    padding: 10px;
+  }
+
+  /* Wrap buttons */
+  .email-card .btn {
+    flex: 1 1 auto;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+}
+
+/* -------------------------------------------------- */
+/* Level 2 Quiz Buttons (using pixel art PNG buttons) */
+/* -------------------------------------------------- */
+
+.quiz-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.quiz-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: "PixelOperator", sans-serif;
+  color: white;
+  text-shadow: 0 0 4px #000;
+  font-size: 20px;
+  outline: none;
+}
+
+.quiz-btn img {
+  width: 130px;   /* scale up your 29×16 asset */
+  height: 72px;   /* keeps retro aspect ratio */
+  image-rendering: pixelated;
+}
+
+.quiz-btn.phish img {
+  filter: drop-shadow(0 0 8px #ff6767);
+}
+
+.quiz-btn.safe img {
+  filter: drop-shadow(0 0 8px #6bff8d);
+}
+
+/* Optional mobile scaling */
+@media (max-width: 600px) {
+  .quiz-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quiz-btn img {
+    width: 110px;
+    height: 60px;
+  }
+
+  .quiz-btn {
+    font-size: 18px;
+  }
+}
+/********************************************
+  GLOBAL PIXEL-STYLE ARCADE THEME
+********************************************/
+
+/* Pixel-perfect sharp rendering */
+html, body {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  background: #05070f;
+  color: #e8f2ff;
+}
+
+/********************************************
+  Text Style
+********************************************/
+
+* {
+  font-family: "PixelOperator", sans-serif !important;
+  letter-spacing: 0.5px;
+}
+
+strong, b, h1, h2, h3, h4, h5 {
+  font-weight: bold !important;
+  text-shadow: 0px 0px 4px #9cc3ff;
+}
+
+/********************************************
+  Buttons
+********************************************/
+
+button {
+  padding: 10px 18px;
+  border: 3px solid #a8c8ff;
+  background-color: #0c1220;
+  color: #dff1ff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.15s;
+  box-shadow:
+    0 4px 0 #7ba6d9,
+    0 0 12px #bcd9ff55;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background-color: #131b2f;
+  box-shadow:
+    0 6px 0 #7ba6d9,
+    0 0 16px #d1e5ff;
+}
+
+/********************************************
+  Pixel Borders (apply automatically)
+********************************************/
+
+.pixel-box {
+  border: 3px solid #a8bee9;
+  background: rgba(200, 220, 255, 0.06);
+  box-shadow:
+    0 0 12px #9cc3ff99,
+    inset 0 0 6px #bcd6ff55;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+/********************************************
+  Scrollbars (retro neon)
+********************************************/
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c121f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8dbbff;
+  border-radius: 4px;
+  border: 2px solid #334a73;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bcd8ff;
+}
+
+/********************************************
+  CRT Effects (global)
+********************************************/
+
+.crt {
+  position: relative;
+}
+
+.crt::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.05) 0px,
+      rgba(255,255,255,0.05) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+}
+
+.crt-glow {
+  filter: drop-shadow(0 0 8px #7fbfff);
+}
+
+/********************************************
+  Pixel Animations
+********************************************/
+
+@keyframes pixel-fade {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: pixel-fade 0.3s ease-out;
+}
+/* ---------- PixelOperator font (global) ---------- */
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* apply globally */
+:root, body, .app-root {
+  font-family: "PixelOperator", "Courier New", monospace;
+}
+
+/* ensure text rendering looks pixel-y / crisp for pixel fonts */
+body, .app-root, .level2-root, .l2-wrapper, .l2-terminal, .email-card, .inbox-row, .q-option {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  image-rendering: optimizeSpeed;
+}
+
+/* pixelated images (sprites / pixel UI icons) */
+img.pixel, .email-logo, .npc-image, .icon, .btn-icon {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- Level 2 general responsive + scrolling ---------- */
+/* wrapper used by Level2Screen (intro) */
+.l2-wrapper {
+  min-height: 100vh;
+  overflow-y: auto;            /* allow vertical scroll on small phones */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* terminal box adapts */
+.l2-terminal {
+  width: min(92%, 780px);
+  margin: 80px auto 40px auto;
+  padding: 22px;
+}
+
+/* Level2PhishingQuiz container: allow vertical scroll on narrow screens */
+.level2-root {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 14px;
+  overflow-y: auto;            /* main vertical scroll */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* two column -> stacked on small screens */
+@media (max-width: 920px) {
+  .level2-body { flex-direction: column; gap: 14px; }
+  .inbox-column { width: 100%; min-width: auto; order: 2; max-height: 44vh; overflow-y: auto; }
+  .viewer-column { order: 1; max-height: 56vh; overflow-y: auto; }
+}
+
+/* make sure inbox list items don't cut and allow wrapping nicely */
+.inbox-list { display:flex; flex-direction:column; gap:8px; }
+.inbox-row {
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 8px;
+  min-height: 48px;
+  white-space: normal;    /* allow wrap on small screens */
+}
+.inbox-sender { font-weight:700; font-size: 13px; flex-basis: 28%; min-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+.inbox-subject { font-size: 13px; color:#cbd5e1; flex: 1 1 auto; min-width: 120px; }
+
+/* inbox meta (check/cross) */
+.inbox-meta { width: 36px; text-align:center; font-weight:800; }
+
+/* make email-card content fluid on small screens */
+.email-card { padding: 12px; }
+.email-body p { font-size: 14px; line-height: 1.35; }
+
+/* action buttons: use pixel-button PNGs as background + keep readable */
+.action-row .btn.primary,
+.action-row .btn.danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  min-height: 40px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* if you want to _use_ the PNG as the background of the button: */
+.btn.phish-btn {
+  background-image: url("/pixel/phish_button.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
+  padding-left: 52px; /* room for the PNG */
+}
+.btn.safe-btn {
+  background-image: url("/pixel/safe_button.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: left center;
+  padding-left: 52px;
+}
+
+/* ensure long copy doesn't overflow */
+.level2-root, .l2-terminal, .email-card, .inbox-column { word-break: break-word; }
+
+.quiz-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.quiz-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+  font-family: "PixelOperator", monospace;
+  font-size: 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  transition: 0.15s;
+}
+
+.quiz-btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.quiz-btn img {
+  width: 130px;
+  height: 72px;
+  image-rendering: pixelated;
+}
+
+/* Safe button */
+.safe-btn {
+  background: rgba(120, 255, 150, 0.2);
+  border: 2px solid #6bff8d;
+}
+
+/* Phish button */
+.phish-btn {
+  background: rgba(255, 120, 120, 0.2);
+  border: 2px solid #ff6b6b;
+}
+
+/* Hover effects */
+.safe-btn:hover {
+  background: rgba(120, 255, 150, 0.35);
+}
+.phish-btn:hover {
+  background: rgba(255, 120, 120, 0.35);
+}
+
+
+/* small tweak for top-level marquee / arcade text on phones (already present earlier) */
+@media (max-width: 420px) {
+  .marquee-inner span { font-size: 20px; letter-spacing: .12em; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mission-briefing.fade-out {
+  animation: fadeOut 0.6s ease-in forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.08); }
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 80px;
+  font-weight: 900;
+  color: #00eaff;
+  text-shadow: 0 0 16px #00eaff;
+  z-index: 9998;
+  animation: pop 0.45s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.report-button {
+  margin-top: 10px;
+  padding: 12px 22px;
+  background: linear-gradient(90deg, #1e90ff, #00d4ff);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.report-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px #00d4ff;
+}
+/* Wrap only the nav buttons in a centered stack */
+.level-nav-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px; /* space above section */
+}
+
+/* Style both buttons consistently */
+.level-nav-buttons .back-button,
+.level-nav-buttons .report-button {
+  width: 240px; /* consistent width */
+  margin-top: 12px; /* space between buttons */
+  text-align: center;
+}
+

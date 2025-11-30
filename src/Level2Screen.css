@@ -1,0 +1,160 @@
+/********************************************
+    LEVEL 2 — PIXEL ARCADE STYLE
+********************************************/
+
+.l2-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;        /* ← NOW MOBILE USERS CAN SCROLL */
+  image-rendering: pixelated;
+  padding-bottom: 40px;
+}
+
+.l2-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.4) saturate(1.2);
+  z-index: 0;
+}
+
+.l2-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+/* Back button */
+.l2-back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 3px solid #a8c8ff;
+  border-radius: 8px;
+  color: #dce9ff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 0 8px #7fbfff;
+}
+
+.l2-back:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* CRT Terminal */
+.l2-terminal {
+  width: 92%;
+  max-width: 750px;
+  margin: 95px auto 0 auto;
+  padding: 28px;
+  border: 3px solid #9cc3ff;
+  border-radius: 14px;
+  background: rgba(200, 220, 255, 0.06);
+  box-shadow:
+    0 0 22px #7fbfff55,
+    inset 0 0 6px #bcd6ff55;
+  text-align: center;
+  position: relative;
+}
+
+/* CRT Scanline effect */
+.l2-terminal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.05) 0px,
+    rgba(255,255,255,0.05) 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.l2-header-icon img {
+  width: 60px;
+  filter: drop-shadow(0 0 6px #b6d6ff);
+}
+
+.l2-title {
+  margin-top: 12px;
+  font-size: 29px;
+  color: #e7f0ff;
+  text-shadow: 0 0 6px #b4d2ff;
+}
+
+.l2-desc {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.phish {
+  color: #ff6b6b;
+  text-shadow: 0 0 6px #ff8a8a;
+}
+
+.safe {
+  color: #6bff8d;
+  text-shadow: 0 0 6px #8affb0;
+}
+
+/* Inbox preview */
+.l2-preview-inbox {
+  width: 92%;
+  margin: 20px auto;
+  padding: 12px;
+  border: 2px solid #aac5f2;
+  border-radius: 10px;
+  background: rgba(220, 235, 255, 0.12);
+  box-shadow: inset 0 0 6px #bdd6ff55;
+}
+
+.preview-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  font-size: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.preview-item img {
+  width: 26px;
+}
+
+.preview-item:last-child {
+  border-bottom: none;
+}
+
+/* START BUTTON using your PNG */
+.l2-start-btn {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  font-size: 22px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #e7f0ff;
+  text-shadow: 0 0 8px #7fbfff;
+}
+
+.l2-start-btn img {
+  width: 130px;   /* The actual PNG resolution */
+  height: 72px;
+  image-rendering: pixelated;
+}
+
+.l2-start-btn:hover {
+  transform: scale(1.04);
+}

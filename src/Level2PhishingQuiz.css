@@ -1,0 +1,81 @@
+/********************************************
+    LEVEL 2 — PHISHING QUIZ (PIXEL STYLE)
+********************************************/
+
+.quiz-wrapper {
+  width: 100%;
+  height: 100vh;
+  padding: 20px;
+  overflow-y: auto;
+  image-rendering: pixelated;
+  background: #070b16;
+  color: #eaf2ff;
+}
+
+/* Email list (left side) */
+.email-list {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 18px auto;
+  border: 3px solid #9cc3ff;
+  border-radius: 10px;
+  background: rgba(210,230,255,0.05);
+  box-shadow: inset 0 0 6px #7fbfff55;
+}
+
+.email-item {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  cursor: pointer;
+}
+
+.email-item:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* Email viewer (right side or under on mobile) */
+.email-viewer {
+  margin-top: 20px;
+  padding: 20px;
+  border: 3px solid #9cc3ff;
+  border-radius: 12px;
+  background: rgba(190, 220, 255, 0.06);
+  box-shadow:
+    0 0 12px #7fbfff55,
+    inset 0 0 4px #bcd6ff55;
+}
+
+.email-viewer h3 {
+  margin-bottom: 10px;
+  text-shadow: 0 0 6px #9cc3ff;
+}
+
+.email-viewer p strong {
+  color: #b3d3ff;
+}
+
+/* Buttons using your PNGs */
+.email-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.action-btn img {
+  width: 130px;
+  height: 72px;
+  image-rendering: pixelated;
+  transition: 0.15s;
+}
+
+.action-btn img:hover {
+  transform: scale(1.05);
+}
+

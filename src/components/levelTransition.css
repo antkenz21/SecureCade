@@ -1,0 +1,67 @@
+/* CYBER BOOT + GRID TRANSITION */
+
+.level-transition {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #00100f 0%, #000 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  overflow: hidden;
+  opacity: 1;
+  animation: fadeOut 0.6s ease-out forwards 1.6s;
+  font-family: "Courier New", monospace;
+  color: #00ffc6;
+  text-shadow: 0 0 5px #00ffc6, 0 0 15px #00ffc6;
+}
+
+/* TERMINAL TEXT */
+.level-transition-content {
+  text-align: left;
+  font-size: 22px;
+  opacity: 0;
+  animation: typeIn 0.6s steps(30) forwards 0.2s;
+}
+
+/* CYBER 3D GRID */
+.cyber-grid {
+  position: absolute;
+  bottom: -40%;
+  width: 200%;
+  height: 200%;
+  background:
+    linear-gradient(#00ffc610 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, #00ffc610 1px, transparent 1px) 0 0 / 40px 40px;
+  transform: perspective(600px) rotateX(60deg) translateY(0);
+  animation: gridRise 1.4s cubic-bezier(0.2, 0.8, 0.4, 1) forwards 0.2s;
+  opacity: 0.45;
+}
+
+/* TERMINAL CURSOR */
+.cursor {
+  display: inline-block;
+  width: 10px;
+  background: #00ffc6;
+  animation: blink 0.7s steps(1) infinite;
+}
+
+/* KEYFRAMES */
+@keyframes typeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+@keyframes gridRise {
+  0% { transform: perspective(600px) rotateX(60deg) translateY(50%); opacity: 0; }
+  100% { transform: perspective(600px) rotateX(60deg) translateY(0); opacity: 0.45; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; pointer-events: none; }
+}
