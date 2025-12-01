@@ -1,6 +1,6 @@
 // PerformanceReport.jsx
 import React from "react";
-import "./performanceReport.css";
+import "./PerformanceReport.css";
 
 export default function PerformanceReport({ results = {}, onBack }) {
   // Calculate total score from results
