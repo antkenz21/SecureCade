@@ -42,6 +42,8 @@ function LevelSelect({
   npcMessage,
   onViewReport,
   setNpcMessage,
+  resetProgress,
+  setShowResetModal,
 }) {
   const { playSFX } = useAudio();
 
@@ -105,6 +107,17 @@ function LevelSelect({
     </button>
   )}
 </div>
+<button
+  className="reset-btn"
+  onClick={() => {
+    playSFX("button-tap");
+    setShowResetModal(true);  // <-- instead of resetProgress()
+  }}
+>
+  🔄 RESET PROGRESS
+</button>
+
+
       </div>
 
       <div className="level-npc-wrapper">
@@ -162,7 +175,34 @@ function HomeScreen({ onEnter }) {
   );
 }
 
+function ResetModal({ onConfirm, onCancel }) {
+  return (
+    <div className="modal-overlay">
+      <div className="reset-modal">
+        <div className="npc-message">
+          ⚠️ *Hey, Cadet...* <br />
+          If you reset now, all your progress and unlocked levels will be lost forever!
+          <br />
+          Are you really really sure you want to do this?
+        </div>
+
+        <div className="modal-buttons">
+          <button className="confirm-btn" onClick={onConfirm}>
+            YES, RESET
+          </button>
+          <button className="cancel-btn" onClick={onCancel}>
+            CANCEL
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
 export default function App() {
+  const [showResetModal, setShowResetModal] = useState(false);
+
   // default to persisted screen if present else home
   const [screen, setScreen] = useState(() =>
     localStorage.getItem("cognifence_screen") || SCREENS.HOME
@@ -221,7 +261,12 @@ export default function App() {
 
         const stateRaw = localStorage.getItem("cognifence_state");
         const parsedState = stateRaw ? JSON.parse(stateRaw) : {};
-        parsedState.results = { ...(parsedState.results || {}), ...(parsedState.results || {}), ...merged };
+        parsedState.results = { ...(parsedState.results || {}), ...merged };
+        if (merged[3] && Array.isArray(parsedState.unlockedLevels)) {
+          if (!parsedState.unlockedLevels.includes(4)) {
+            parsedState.unlockedLevels.push(4);
+          }
+        }
         localStorage.setItem("cognifence_state", JSON.stringify(parsedState));
       }
     } catch (e) {}
@@ -246,13 +291,30 @@ export default function App() {
 
   // helper to award xp and unlock next level
   function unlockNext(currentLevel) {
-    setUnlockedLevels((prev) => {
-      const target = currentLevel + 1;
-      if (prev.includes(target) || target > 4) return prev;
-      return [...prev, target];
-    });
-    setXp((x) => x + 3);
-  }
+  setUnlockedLevels(prev => {
+    const next = currentLevel + 1;
+    if (next > 4 || prev.includes(next)) return prev;
+    const updated = [...prev, next];
+
+    // persist instantly
+    const saved = JSON.parse(localStorage.getItem("cognifence_state")) || {};
+    saved.unlockedLevels = updated;
+    localStorage.setItem("cognifence_state", JSON.stringify(saved));
+
+    return updated;
+  });
+
+  setXp(x => x + 3);
+}
+
+
+// completely wipes player progress and reloads app
+function resetProgress() {
+  localStorage.clear();
+  window.location.reload();
+}
+
+
 
   return (
     <AudioManager currentScreen={screen}>
@@ -267,11 +329,14 @@ export default function App() {
               onBack={() => setScreen(SCREENS.HOME)}
               onViewReport={() => setScreen(SCREENS.PERFORMANCE)}
               setNpcMessage={setNpcMessage}
+              resetProgress={resetProgress}
+              setShowResetModal={setShowResetModal}
               onSelectLevel={(lvl) => {
                 if (lvl === 1) setScreen(SCREENS.LEVEL1);
                 if (lvl === 2) setScreen(SCREENS.LEVEL2_INTRO);
                 if (lvl === 3) setScreen(SCREENS.LEVEL3);
                 if (lvl === 4) setScreen(SCREENS.LEVEL4);
+                
               }}
             />
           )}
@@ -305,16 +370,29 @@ export default function App() {
           )}
 
           {screen === SCREENS.LEVEL3 && (
-            <Level3SafeBrowsing
-              onBack={() => setScreen(SCREENS.LEVELS)}
-              onComplete={(res) => {
-                unlockNext(3);
-                setResults((prev) => ({ ...prev, 3: res }));
-                setNpcMessage("Outstanding vigilance. <span class='blue-gradient'>Safe Browsing</span> is now second nature.");
-                setScreen(SCREENS.LEVELS);
-              }}
-            />
-          )}
+  <Level3SafeBrowsing
+    onBack={() => setScreen(SCREENS.LEVELS)}
+    onComplete={(res) => {
+      // 1) Unlock FIRST
+      unlockNext(3);
+localStorage.setItem("cognifence_state", JSON.stringify({
+  unlockedLevels: [...unlockedLevels, 4],
+  xp,
+  npcMessage,
+  results: { ...results, 3: res },
+}));
+      // 2) Save results
+      setResults((prev) => ({ ...prev, 3: res }));
+      localStorage.setItem("level3Results", JSON.stringify(res));
+
+      // 3) Delay screen change so React doesn't batch state
+      setTimeout(() => {
+        setNpcMessage("Outstanding vigilance. <span class='blue-gradient'>Safe Browsing</span> is now second nature.");
+        setScreen(SCREENS.LEVELS);
+      }, 50);
+    }}
+  />
+)}
 
           {screen === SCREENS.LEVEL4 && (
             <Level4WinXP
@@ -331,6 +409,19 @@ export default function App() {
 
           {screen === SCREENS.PERFORMANCE && <PerformanceReport results={results} onBack={() => setScreen(SCREENS.LEVELS)} />}
         </TransitionManager>
+      {showResetModal && (
+  <ResetModal
+    onConfirm={() => {
+      
+      resetProgress();
+    }}
+    onCancel={() => {
+      
+      setShowResetModal(false);
+    }}
+  />
+)}
+
       </div>
     </AudioManager>
   );

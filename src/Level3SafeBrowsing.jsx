@@ -199,6 +199,9 @@ const result = {
 
 localStorage.setItem("level3Results", JSON.stringify(result));
 console.log("Level 3 saved:", result);
+if (onComplete && s >= 4) {
+  onComplete(result);
+}
 
 // update parent with the full result so App can persist it centrally
 // Show results — no parent callbacks from Level 3
